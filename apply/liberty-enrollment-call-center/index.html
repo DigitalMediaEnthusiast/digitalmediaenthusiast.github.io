@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alyssa Pace · Enrollment call planner</title>
+<meta name="description" content="Alyssa Pace's AI-built next-step call planner, made for Liberty University Online's remote enrollment call center roles.">
+<meta name="robots" content="noindex">
+<style>
+  :root{ --navy:#0B2A55; --navy-dk:#071C3A; --red:#B3122E; --cream:#F6F7F9; --ink:#1A1A1A; --ink-2:#4A4F57;
+    --line:#d9dde3; --card:#fff; --radius:16px; --gutter:clamp(16px,4vw,52px); }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:1.0625rem; line-height:1.5; }
+  a{ color:inherit; }
+  :focus-visible{ outline:3px solid var(--red); outline-offset:3px; }
+  .skip{ position:absolute; left:-9999px; top:8px; background:#000; color:#fff; padding:8px 12px; border-radius:6px; }
+  .skip:focus{ left:8px; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 var(--gutter); }
+  h1,h2,h3{ font-weight:500; margin:0; text-wrap:balance; }
+  p{ margin:0; }
+  .intro{ background:var(--navy); color:#fff; border-bottom:6px solid var(--red); padding:24px 0 22px; }
+  .eyebrow{ font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+  .intro h1{ font-size:clamp(1.4rem,3vw,1.95rem); line-height:1.15; margin:6px 0 8px; }
+  .lede{ max-width:70ch; }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn{ display:inline-block; padding:10px 18px; border-radius:999px; text-decoration:none; background:#fff; color:var(--navy); font-size:.95rem; font-weight:500; }
+  .btn.alt{ background:transparent; color:#fff; border:1.5px solid #fff; }
+  .intro :focus-visible{ outline-color:#fff; }
+  section{ padding:28px 0 8px; }
+  section h2{ color:var(--navy); font-size:clamp(1.45rem,3vw,1.9rem); margin-bottom:8px; }
+  .sub{ color:var(--ink-2); max-width:64ch; margin-bottom:20px; }
+  .planner{ background:var(--card); border:1px solid var(--line); border-top:5px solid var(--red); border-radius:var(--radius); padding:24px; display:grid; gap:20px; }
+  .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  label.f{ display:grid; gap:6px; font-size:.95rem; color:var(--ink-2); }
+  select,input[type=text]{ font:inherit; padding:9px 10px; border:1.5px solid #9aa3ae; border-radius:10px; background:#fff; color:var(--ink); }
+  .cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .box h3{ font-size:1.05rem; color:var(--navy); margin-bottom:8px; }
+  ol,ul{ margin:0; padding-left:1.3rem; }
+  li{ margin:4px 0; }
+  .steps li::marker{ color:var(--red); font-weight:600; }
+  .msg{ white-space:pre-wrap; background:#fff; border:1px dashed #9aa3ae; border-radius:12px; padding:16px; font-size:.95rem; }
+  .copy{ margin-top:8px; font:inherit; font-size:.9rem; padding:8px 14px; border-radius:999px; border:1.5px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  .note{ font-size:.9rem; color:var(--ink-2); }
+  .why{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h3{ font-size:1.02rem; margin-bottom:6px; color:var(--navy); }
+  footer{ margin-top:48px; padding:28px 0 44px; border-top:1px solid var(--line); color:var(--ink-2); font-size:.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="intro"><div class="wrap">
+  <p class="eyebrow">Introduction · LU Online remote enrollment roles · R0003786 · R0003759 · R0003796</p>
+  <h1>Every enrollment call should end with a clear next step.</h1>
+  <p class="lede">I'm Alyssa Pace, a Liberty University Online graduate (B.S., Digital Design and Visual Communication) with a Master of Library Science. I built this call planner with AI to show how I'd turn each conversation into a short, personal follow-up.</p>
+  <div class="links">
+    <a class="btn" href="../../Alyssa-Pace-Resume.pdf">View my resume (PDF)</a>
+    <a class="btn alt" href="../liberty-university-online/">About me and these roles</a>
+    <a class="btn alt" href="mailto:alyssa8pace@gmail.com">Email me</a>
+  </div>
+</div></header>
+<main id="main">
+<section><div class="wrap">
+  <h2>Next-step call planner</h2>
+  <p class="sub">Pick where the caller is and what's on their mind. The planner builds a short checklist for the call and a follow-up message I'd personalize and send right after.</p>
+  <div class="planner">
+    <div class="row">
+      <label class="f">Caller's name
+        <input id="name" type="text" value="Jordan" autocomplete="off"></label>
+      <label class="f">Where they are
+        <select id="stage">
+          <option value="explore">Exploring programs</option>
+          <option value="apply">Started an application</option>
+          <option value="accepted" selected>Accepted, not yet registered</option>
+          <option value="luoa">Parent asking about LUOA (K-12)</option>
+        </select></label>
+      <label class="f">Main concern
+        <select id="concern">
+          <option value="cost">Cost and financial aid</option>
+          <option value="transfer">Transfer credit</option>
+          <option value="time" selected>Balancing school with work and family</option>
+          <option value="tech">Getting started online</option>
+          <option value="military">Military benefits</option>
+        </select></label>
+      <label class="f">Follow up by
+        <select id="channel"><option value="email" selected>Email</option><option value="text">Text</option></select></label>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>On the call</h3><ol class="steps" id="steps"></ol></div>
+      <div class="box"><h3>Questions to ask</h3><ul id="qs"></ul></div>
+    </div>
+    <div class="box">
+      <h3>Follow-up message</h3>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <button class="copy" id="copy" type="button">Copy message</button>
+    </div>
+    <p class="note">A personal demo, not an official Liberty University tool. Real calls follow Liberty's own scripts, policies and systems.</p>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>How I'd use AI on the team</h2>
+  <div class="why">
+    <div class="card"><h3>Faster follow-ups</h3><p>Draft the recap and next steps right after a call, then make it personal before it goes out.</p></div>
+    <div class="card"><h3>Clear answers</h3><p>Turn long policy pages into short, plain steps a student can act on, checked against the official source.</p></div>
+    <div class="card"><h3>People first</h3><p>AI handles the busywork so each call stays focused on the student or parent on the line.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Built by Alyssa Pace with help from Claude · Riesel, Texas</div></footer>
+<script>
+const S={
+  explore:{goal:'choose a program and start an application',steps:['Learn what they want the degree to do for them','Match two or three programs to that goal','Walk through the online application together','Set a date to check back in'],next:'start your application'},
+  apply:{goal:'finish the application',steps:['Confirm which items are still missing','Explain how to send transcripts or documents','Answer what happens after they submit','Set a date to check back in'],next:'finish the last items on your application'},
+  accepted:{goal:'register and get ready for the first class',steps:['Congratulate them on being accepted','Walk through registration for the first term','Point them to new-student orientation','Confirm the first class start date'],next:'register for your first classes'},
+  luoa:{goal:'choose the right LUOA program for their child',steps:['Learn the child\u2019s grade and learning needs','Explain the program options at a high level','Walk through the enrollment steps','Set a date to check back in'],next:'take the next enrollment step for your child'}
+};
+const C={
+  cost:{step:'Connect them with financial aid and the official cost information',q:['Have you filed the FAFSA for this year?','Will an employer or family member help with cost?'],line:'I\u2019ve included the next step for financial aid so cost won\u2019t be a surprise.'},
+  transfer:{step:'Explain how transfer credit is reviewed and what to send',q:['Which schools have you attended before?','Do you have military or professional training to review?'],line:'Once your transcripts arrive, we can see how your earlier credit counts.'},
+  time:{step:'Talk through a realistic course load for their schedule',q:['How many hours a week can you set aside for school?','When in your week do you usually study best?'],line:'We can start with a course load that fits your work and family schedule.'},
+  tech:{step:'Show them where to log in and how the first week works',q:['Have you taken an online class before?','Which device will you use for class?'],line:'I\u2019m happy to walk through your first login with you so day one feels easy.'},
+  military:{step:'Connect them with the military benefits team',q:['Which branch are you serving or did you serve in?','Will you use Tuition Assistance or the GI Bill?'],line:'I\u2019ll connect you with the team that handles military benefits so nothing is missed.'}
+};
+const $=id=>document.getElementById(id);
+function run(){
+  const n=($('name').value||'there').trim(), s=S[$('stage').value], c=C[$('concern').value], ch=$('channel').value;
+  $('steps').innerHTML=''; [...s.steps.slice(0,3),c.step,s.steps[3]].forEach(t=>{const li=document.createElement('li'); li.textContent=t; $('steps').appendChild(li);});
+  $('qs').innerHTML=''; ['What made now the right time to call?',...c.q].forEach(t=>{const li=document.createElement('li'); li.textContent=t; $('qs').appendChild(li);});
+  const m= ch==='text'
+    ? 'Hi '+n+', it\u2019s Alyssa from LU Online. Great talking with you today! Your next step is to '+s.next+'. '+c.line+' Text me back anytime with questions.'
+    : 'Hi '+n+',\n\nThank you for talking with me today. Here\u2019s a quick recap so you know exactly what comes next.\n\nYour next step: '+s.next+'.\n'+c.line+'\n\nI\u2019ll check back in with you soon, and you can reply here anytime.\n\nAlyssa';
+  $('msg').textContent=m;
+}
+['name','stage','concern','channel'].forEach(id=>$(id).addEventListener('input',run));
+$('copy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('msg').textContent).then(()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy message',1500);});});
+run();
+</script>
+</body>
+</html>
