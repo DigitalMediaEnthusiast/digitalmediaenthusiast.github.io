@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alyssa Pace · Syracuse Document Intake Coordinator</title>
+<meta name="description" content="Alyssa Pace's introduction for the Syracuse University Document Intake Coordinator role, with an AI-built document intake checker.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --orange:#F76900; --navy:#000E54; --navy-2:#1B2A6B; --bg:#F6F7FA; --ink:#1A1A1A; --ink-2:#4A4A4A;
+    --line:#d9dce5; --card:#ffffff; --radius:16px; --gutter:clamp(16px, 4vw, 52px);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size:1.0625rem; line-height:1.5; }
+  a{ color:inherit; }
+  :focus-visible{ outline:3px solid var(--orange); outline-offset:3px; }
+  .skip{ position:absolute; left:-9999px; top:8px; background:var(--navy); color:#fff; padding:8px 12px; border-radius:6px; }
+  .skip:focus{ left:8px; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 var(--gutter); }
+  h1,h2,h3{ font-weight:400; margin:0; text-wrap:balance; }
+  p{ margin:0; }
+
+  .intro{ background:var(--navy); color:#fff; border-bottom:6px solid var(--orange); padding:22px 0 20px; }
+  .eyebrow{ font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.8); }
+  .intro h1{ font-size:clamp(1.4rem, 3vw, 1.9rem); line-height:1.15; margin:6px 0 8px; }
+  .intro p.lede{ font-size:1rem; max-width:70ch; }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn{ display:inline-block; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:.95rem;
+    background:var(--orange); color:#000; font-weight:500; }
+  .btn.alt{ background:transparent; color:#fff; border:1.5px solid #fff; font-weight:400; }
+
+  section{ padding:28px 0 8px; }
+  section h2{ color:var(--navy); font-size:clamp(1.5rem, 3vw, 2rem); margin-bottom:8px; }
+  .sub{ color:var(--ink-2); max-width:62ch; margin-bottom:20px; }
+
+  .tool{ background:var(--card); border:1px solid var(--line); border-top:5px solid var(--orange); border-radius:var(--radius); padding:24px; display:grid; gap:20px; }
+  .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  label.f{ display:grid; gap:6px; font-size:.95rem; color:var(--ink-2); }
+  select{ font:inherit; padding:9px 10px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  .cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  h3{ font-size:1.05rem; color:var(--navy); margin-bottom:8px; font-weight:500; }
+  .doc{ border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  .doc > label{ display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  .doc input{ width:20px; height:20px; margin-top:2px; accent-color:var(--orange); flex:none; }
+  .doc small{ display:block; color:var(--ink-2); font-size:.85rem; }
+  .checks{ margin:8px 0 0 30px; display:none; gap:4px; font-size:.9rem; }
+  .doc.got .checks{ display:grid; }
+  .checks label{ display:flex; gap:8px; align-items:center; cursor:pointer; }
+  .checks input{ width:16px; height:16px; margin:0; }
+  .status{ font-size:1.15rem; font-weight:500; color:var(--navy); }
+  .status.ok{ color:#1d7a3a; }
+  ul.missing{ margin:6px 0 0; padding-left:20px; }
+  .msg{ white-space:pre-wrap; background:#fff; border:1px dashed var(--line); border-radius:12px; padding:16px; font-size:.95rem; }
+  .note{ font-size:.9rem; color:var(--ink-2); }
+  footer{ padding:40px 0 48px; color:var(--ink-2); font-size:.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="intro"><div class="wrap">
+  <p class="eyebrow">Introduction · Syracuse University · Document Intake Coordinator (#043257)</p>
+  <h1>Getting every financial aid file complete, clear and ready for review.</h1>
+  <p class="lede">I'm Alyssa Pace, a records and scheduling veteran with a Master of Library Science. I built this intake checker with AI to show how I'd handle verification documents and explain what's missing to students.</p>
+  <div class="links">
+    <a class="btn" href="../../Alyssa-Pace-Resume.pdf">View my resume (PDF)</a>
+    <a class="btn alt" href="../../">Portfolio</a>
+    <a class="btn alt" href="mailto:alyssa8pace@gmail.com">Email me</a>
+  </div>
+</div></header>
+<main id="main">
+<section><div class="wrap">
+  <h2>Verification document intake checker</h2>
+  <p class="sub">Pick the student's situation, mark what arrived, and check each document for completeness. The tool lists what's still needed and drafts a plain-language note to the student.</p>
+  <div class="tool">
+    <div class="row">
+      <label class="f">Student status
+        <select id="dep"><option value="dep">Dependent</option><option value="ind">Independent</option></select></label>
+      <label class="f">Tax filing
+        <select id="tax"><option value="filer">Filed a tax return</option><option value="non">Did not file</option></select></label>
+      <label class="f">Other items flagged
+        <select id="extra"><option value="none">None</option><option value="child">Child support paid</option><option value="cit">Citizenship / eligible noncitizen</option><option value="marital">Marital status</option></select></label>
+    </div>
+    <div class="cols">
+      <div><h3>Documents</h3><div id="docs"></div></div>
+      <div>
+        <h3>Status</h3>
+        <p class="status" id="status" aria-live="polite"></p>
+        <ul class="missing" id="missing"></ul>
+        <h3 style="margin-top:18px">Draft note to the student</h3>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+    <p class="note">Illustration only, with sample names. Real intake follows federal verification rules, Syracuse policy, and the PeopleSoft and OnBase records. No student data is stored; everything stays in your browser.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Built by Alyssa Pace with help from Claude · Riesel, Texas</div></footer>
+<script>
+  const checks=['Signed where required','All pages present and legible','Student name and SUID on every page'];
+  function list(){
+    const dep=document.getElementById('dep').value, tax=document.getElementById('tax').value, extra=document.getElementById('extra').value;
+    const d=[{id:'vw',n:'Verification worksheet',s:'Household size and number in college'}];
+    if(tax==='filer'){ d.push({id:'tx',n:'Student tax return transcript or signed 1040',s:'Or IRS data shared through the FAFSA'}); if(dep==='dep') d.push({id:'ptx',n:'Parent tax return transcript or signed 1040',s:'Both parents listed on the FAFSA'}); }
+    else { d.push({id:'nf',n:'IRS verification of non-filing',s:'Plus W-2s for any wages earned'}); if(dep==='dep') d.push({id:'pnf',n:'Parent non-filing verification or tax return',s:'Whichever matches the FAFSA'}); }
+    if(extra==='child') d.push({id:'cs',n:'Child support paid statement',s:'Signed, with court order or payment records'});
+    if(extra==='cit') d.push({id:'ct',n:'Citizenship or eligible noncitizen documents',s:'Copy of permanent resident card or passport'});
+    if(extra==='marital') d.push({id:'ms',n:'Marital status documentation',s:'Marriage certificate, separation or divorce papers'});
+    return d;
+  }
+  const state={};
+  function draw(){
+    const box=document.getElementById('docs'); box.innerHTML='';
+    list().forEach(doc=>{
+      const st=state[doc.id]||(state[doc.id]={got:false,c:[false,false,false]});
+      const el=document.createElement('div'); el.className='doc'+(st.got?' got':'');
+      el.innerHTML='<label><input type="checkbox" '+(st.got?'checked':'')+'><span>'+doc.n+'<small>'+doc.s+'</small></span></label><div class="checks">'+checks.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'" '+(st.c[i]?'checked':'')+'>'+c+'</label>').join('')+'</div>';
+      el.querySelector('label > input').addEventListener('change',e=>{st.got=e.target.checked; draw();});
+      el.querySelectorAll('.checks input').forEach(x=>x.addEventListener('change',e=>{st.c[+e.target.dataset.i]=e.target.checked; draw();}));
+      box.appendChild(el);
+    });
+    summarize();
+  }
+  function summarize(){
+    const need=[];
+    list().forEach(doc=>{ const st=state[doc.id]; if(!st.got) need.push(doc.n+' (not received)'); else st.c.forEach((v,i)=>{ if(!v) need.push(doc.n+': '+checks[i].toLowerCase()+' needed'); }); });
+    const s=document.getElementById('status'), m=document.getElementById('missing');
+    m.innerHTML=need.map(x=>'<li>'+x+'</li>').join('');
+    if(!need.length){ s.textContent='File complete: ready for review.'; s.className='status ok'; }
+    else { s.textContent=need.length+' item'+(need.length>1?'s':'')+' still needed'; s.className='status'; }
+    document.getElementById('msg').textContent = need.length
+      ? 'Hi [Student],\n\nThank you for sending your verification documents. To finish reviewing your financial aid, we still need:\n\n'+need.map(x=>'• '+x).join('\n')+'\n\nYou can upload these through MySlice. If you have questions, reply here and I\'ll walk you through it.\n\nOffice of Financial Aid'
+      : 'Hi [Student],\n\nGood news: we have everything we need for verification. Your file is now in review, and you\'ll hear from us if anything else comes up.\n\nOffice of Financial Aid';
+  }
+  ['dep','tax','extra'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+  draw();
+</script>
+</body>
+</html>
