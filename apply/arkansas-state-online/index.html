@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alyssa Pace · A-State Online Academic Advisor</title>
+<meta name="description" content="Alyssa Pace's introduction for the A-State Online Academic Advisor role, with an AI-built degree-plan tool for online students.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --taupe:#B9A590; --cream:#F6F3EC; --ink:#36302A; --ink-2:#4F473F;
+    --line:#d9cfc2; --card:#fffdf8; --radius:16px;
+    --gutter:clamp(16px, 4vw, 52px);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size:1.0625rem; line-height:1.5; letter-spacing:-.01em; }
+  a{ color:inherit; }
+  :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+  .skip{ position:absolute; left:-9999px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:6px; }
+  .skip:focus{ left:8px; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 var(--gutter); }
+  h1,h2,h3{ font-weight:400; margin:0; text-wrap:balance; }
+  p{ margin:0; }
+
+  .intro{ background:var(--taupe); padding:56px 0 48px; }
+  .eyebrow{ font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); }
+  .intro h1{ font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.08; margin:10px 0 18px; }
+  .intro p.lede{ font-size:1.2rem; max-width:44ch; }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .btn{ display:inline-block; padding:10px 18px; border-radius:999px; text-decoration:none;
+    background:var(--ink); color:var(--cream); font-size:.95rem; }
+  .btn.alt{ background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
+
+  section{ padding:52px 0 8px; }
+  section h2{ font-size:clamp(1.5rem, 3vw, 2rem); margin-bottom:8px; }
+  .sub{ color:var(--ink-2); max-width:60ch; margin-bottom:24px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+  .card h3{ font-size:1.15rem; margin-bottom:8px; }
+  .card .tag{ font-size:.8rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; display:block; }
+
+  .ai-list{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .ai-list li{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:grid; grid-template-columns:2.2rem 1fr; gap:12px; align-items:start; }
+  .num{ width:2.2rem; height:2.2rem; border-radius:50%; background:var(--taupe); display:grid; place-items:center; font-weight:500; }
+  .guard{ margin-top:16px; padding:16px 18px; border-left:4px solid var(--ink); background:#efe8dc; border-radius:0 12px 12px 0; }
+
+  /* Re-entry plan demo */
+  .plan{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+  .plan fieldset{ border:0; padding:0; margin:0; }
+  .plan legend{ font-size:1.05rem; margin-bottom:12px; }
+  .step{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); }
+  .step:first-of-type{ border-top:0; }
+  .step input{ width:20px; height:20px; margin-top:3px; accent-color:var(--ink); flex:none; }
+  .step label{ cursor:pointer; }
+  .step small{ display:block; color:var(--ink-2); }
+  .bar{ height:10px; background:#e7dfd3; border-radius:999px; overflow:hidden; margin:16px 0 6px; }
+  .bar span{ display:block; height:100%; width:0; background:var(--ink); transition:width .3s; }
+  @media (prefers-reduced-motion:reduce){ .bar span{ transition:none; } }
+  .status{ font-size:.95rem; color:var(--ink-2); }
+
+  footer{ margin-top:56px; padding:28px 0 40px; border-top:1px solid var(--line); color:var(--ink-2); font-size:.92rem; }
+  footer p + p{ margin-top:6px; }
+
+  .planner{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:grid; gap:18px; }
+  .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  label.f{ display:grid; gap:6px; font-size:.95rem; color:var(--ink-2); }
+  select,input[type=number]{ font:inherit; padding:9px 10px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  .result{ font-size:1.25rem; }
+  table{ width:100%; border-collapse:collapse; font-size:.95rem; }
+  th,td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th{ font-weight:500; color:var(--ink-2); }
+  .msg{ white-space:pre-wrap; background:#fff; border:1px dashed var(--line); border-radius:12px; padding:16px; font-size:.95rem; }
+  .note{ font-size:.9rem; color:var(--ink-2); }
+  footer{ padding:48px 0 56px; color:var(--ink-2); font-size:.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="intro"><div class="wrap">
+  <p class="eyebrow">Introduction · Arkansas State University · A-State Online Academic Advisor (A00845)</p>
+  <h1>An online graduate who'd love to help A-State Online students plan their way to the finish line.</h1>
+  <p class="lede">I'm Alyssa Pace. I earned my B.S. fully online and then a Master of Library Science, so I know what an online student needs from an advisor: a clear plan, quick answers and steady encouragement.</p>
+  <div class="links">
+    <a class="btn" href="../../Alyssa-Pace-Resume.pdf">View my resume (PDF)</a>
+    <a class="btn alt" href="../../">Portfolio</a>
+    <a class="btn alt" href="mailto:alyssa8pace@gmail.com">Email me</a>
+  </div>
+</div></header>
+<main id="main">
+<section><div class="wrap">
+  <h2>How my experience fits</h2>
+  <p class="sub">Advising is part planning, part listening and part follow-through. I've done all three.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">I've been the student</span><h3>Online B.S. and M.L.S.</h3><p>Liberty University Online and Texas Woman's University. I planned my own course sequences, transfer credit and deadlines, so I know the questions students ask.</p></div>
+    <div class="card"><span class="tag">Students &amp; records</span><h3>Riesel ISD and Gateway College</h3><p>One-on-one student support as a teaching aide, plus student and faculty records, scheduling and daily questions by phone, email and in person.</p></div>
+    <div class="card"><span class="tag">Follow-through</span><h3>Ministry and events coordination</h3><p>Years of coordinating volunteers and families week to week, with consistent follow-up so no one fell through the cracks.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>How I use AI in advising work</h2>
+  <p class="sub">I use AI assistants like Claude every day. For an advisor serving six start dates a year, that means faster, clearer and more consistent help, with a person making every decision.</p>
+  <ul class="ai-list">
+    <li><strong>Clear degree-plan explanations.</strong> I turn course requirements into plain-language, term-by-term plans a student can follow.</li>
+    <li><strong>Consistent outreach at each start date.</strong> I draft and personalize check-in and registration reminders so every student hears from me before each term.</li>
+    <li><strong>Learning programs fast.</strong> I build quick-reference sheets on program requirements, then verify them against the official catalog.</li>
+    <li><strong>Privacy first.</strong> Student records never go into an AI tool unless the university has approved that tool for that data. FERPA comes first.</li>
+  </ul>
+</div></section>
+<section id="demo"><div class="wrap">
+  <h2>Degree plan estimator</h2>
+  <p class="sub">A small tool I built with AI to show how I'd help an A-State Online student see their path to graduation across 8-week terms. Change the numbers to try it.</p>
+  <div class="planner">
+    <div class="row">
+      <label class="f">Starting term
+        <select id="start"></select></label>
+      <label class="f">Credit hours still needed
+        <input id="credits" type="number" min="3" max="132" step="3" value="60"></label>
+      <label class="f">Courses per 8-week term
+        <select id="load"><option value="1">1 course (3 hrs)</option><option value="2" selected>2 courses (6 hrs)</option><option value="3">3 courses (9 hrs)</option></select></label>
+      <label class="f">Take summer terms?
+        <select id="summer"><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+    <table><thead><tr><th>Term</th><th>Courses</th><th>Hours done</th><th>Hours left</th></tr></thead><tbody id="plan"></tbody></table>
+    <div>
+      <p class="note" style="margin-bottom:8px">Sample check-in message I'd personalize and send before each term:</p>
+      <div class="msg" id="msg"></div>
+    </div>
+    <p class="note">Illustration only. Real plans follow the official A-State catalog, the student's degree audit and transfer credit.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Built by Alyssa Pace with help from Claude · Riesel, Texas</div></footer>
+<script>
+  const names=['Fall I','Fall II','Spring I','Spring II','Summer I','Summer II'];
+  const startSel=document.getElementById('start');
+  const terms=[]; let y=2027;
+  // build the next 18 terms starting Spring I 2027
+  let i=2; for(let k=0;k<30;k++){ const n=names[i]; const yr=(i<=1)?y:y; terms.push({n,yr,summer:i>=4}); i++; if(i===6){i=0;} if(i===2 && k>0){y++;} }
+  terms.slice(0,6).forEach((t,idx)=>{const o=document.createElement('option'); o.value=idx; o.textContent=t.n+' '+t.yr; startSel.appendChild(o);});
+  function run(){
+    let left=Math.max(3,Math.round((+document.getElementById('credits').value||3)/3)*3);
+    const per=+document.getElementById('load').value, sum=+document.getElementById('summer').value===1;
+    const body=document.getElementById('plan'); body.innerHTML=''; let done=0, last=null, count=0;
+    for(let k=+startSel.value;k<terms.length && left>0;k++){
+      const t=terms[k]; if(t.summer && !sum) continue;
+      const c=Math.min(per,left/3); left-=c*3; done+=c*3; count++; last=t;
+      const tr=document.createElement('tr'); tr.innerHTML='<td>'+t.n+' '+t.yr+'</td><td>'+c+'</td><td>'+done+'</td><td>'+left+'</td>'; body.appendChild(tr);
+    }
+    document.getElementById('result').textContent = left>0 ? 'This plan runs past the table. Try more courses per term.' : 'Projected finish: '+last.n+' '+last.yr+' ('+count+' terms).';
+    const first=terms[+startSel.value];
+    document.getElementById('msg').textContent='Hi [Student],\n\n'+first.n+' '+first.yr+' starts soon. Based on your plan, you\'ll take '+per+' course'+(per>1?'s':'')+' this term and are on track to finish in '+(last?last.n+' '+last.yr:'')+'. If anything has changed with your schedule, reply here or book a quick Zoom with me and we\'ll adjust together.\n\nYour advisor,\nAlyssa';
+  }
+  ['start','credits','load','summer'].forEach(id=>document.getElementById(id).addEventListener('input',run));
+  run();
+</script>
+</body>
+</html>
